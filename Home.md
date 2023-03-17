@@ -6,3 +6,8 @@ It also allows to manually search and identify series (http endpoints or cli com
 match entire library or a series (http endpoints or cli commands)
 
 In addition, you can also install [userscript](https://github.com/Snd-R/komf-userscript) that adds Komf integration directly to Komga and Kavita UI allowing you to launch manual or automatic metadata identification
+
+- [Installation](https://github.com/Snd-R/komf/wiki/Installation)
+- [Configuration](https://github.com/Snd-R/komf/wiki/Configuration)
+- [Command line options](https://github.com/Snd-R/komf/wiki/Command-line-options)
+- [HTTP nedpoints](https://github.com/Snd-R/komf/wiki/Http-endpoints)
