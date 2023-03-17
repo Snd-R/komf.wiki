@@ -2,7 +2,7 @@ You can run komf as a daemon server or as a cli tool for one-off operation
 
 `java -jar komf.jar [OPTIONS]`
 
-### options:
+### Options
 
 `--config-dir` - config directory that will be used for all external files including config file. Config file must be
 named `application.yml`. This option overrides all other config path options
