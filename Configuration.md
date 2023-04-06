@@ -4,6 +4,13 @@ If no config file is provider Komf will use the default configuration with no co
 
 ## Default config example:
 you can remove any part of config to reduce config size. Komf will use default values from this example if that property is not present in config
+
+### Important
+- Update modes is the way komf will update metadata.
+- If you're using anything other than API then your existing files might be modified with embedded metadata
+- Can use multiple options at once. available options are API, COMIC_INFO
+- Experimental OPF mode is available for epub books. This mode is using calibre system install to update metadate
+   
 ```yml
 komga:
   baseUri: http://localhost:8080 #or env:KOMF_KOMGA_BASE_URI
@@ -16,10 +23,10 @@ komga:
     libraries: [ ]  # Will send notifications if any notification source is enabled. If empty will send notifications for all libraries
   metadataUpdate:
     default:
-      # Update modes is the way komf will update metadata.
-      # If you're using anything other than API then your existing files might be modified with embedded metadata
       updateModes: [ API ] # can use multiple options at once. available options are API, COMIC_INFO
       aggregate: false # if enabled will search and aggregate metadata from all configured providers
+      mergeTags: false # if true and aggregate is enabled will merge tags from all providers
+      mergeGenres: false # if true and aggregate is enabled will merge genres from all providers
       bookCovers: false # update book thumbnails
       seriesCovers: false # update series thumbnails
       postProcessing:
@@ -34,6 +41,7 @@ komga:
         scoreTag: false # adds score tag of format "score: 8" only uses integer part of rating. Can be used in search using query: tag:"score: 8" in komga
         readingDirectionValue: # override reading direction for all series. should be one of these: LEFT_TO_RIGHT, RIGHT_TO_LEFT, VERTICAL, WEBTOON
         languageValue: # set default language for series. Must use BCP 47 format e.g. "en"
+
 kavita:
   baseUri: "http://localhost:5000" #or env:KOMF_KAVITA_BASE_URI
   apiKey: "16707507-d05d-4696-b126-c3976ae14ffb" #or env:KOMF_KAVITA_API_KEY
@@ -44,12 +52,10 @@ kavita:
     libraries: [ ]  # Will send notifications if any notification source is enabled. If empty will send notifications for all libraries
   metadataUpdate:
     default:
-      # Update modes is the way komf will update metadata.
-      # If you're using anything other than API then your existing files might be modified with embedded metadata
-      # can use multiple options at once. available options are API, COMIC_INFO
-      # experimental OPF mode is available for epub books. This mode is using calibre system install to update metadata
-      updateModes: [ API ]
+      updateModes: [ API ] # can use multiple options at once. available options are API, COMIC_INFO
       aggregate: false # if enabled will search and aggregate metadata from all configured providers
+      mergeTags: false # if true and aggregate is enabled will merge tags from all providers
+      mergeGenres: false # if true and aggregate is enabled will merge genres from all providers
       bookCovers: false #update book thumbnails
       seriesCovers: false #update series thumbnails
       postProcessing:
@@ -60,21 +66,23 @@ kavita:
           - "ja-ro"
         orderBooks: false # will order books using parsed volume or chapter number. works only with COMIC_INFO
         languageValue: # set default language for series. Must use BCP 47 format e.g. "en"
+
 discord:
-  webhooks: #list of discord webhook urls. Will call these webhooks after series or books were added
+  webhooks: ['insert webhooks links seperated by (,)'] # list of discord webhook urls. Will call these webhooks after series or books were added
   descriptionTemplate: "discordWebhook.vm" # description template filename
   seriesCover: false # include series cover in message. Requires imgurClientId
   templatesDirectory: "./" # path to a directory with templates
+
 database:
-  file: ./database.sqlite #database file location.
+  file: ./database.sqlite # database file location.
+
 metadataProviders:
-  malClientId: "" #required for mal provider. See https://myanimelist.net/forum/?topicid=1973077
+  malClientId: "" # required for mal provider. See https://myanimelist.net/forum/?topicid=1973077
   defaultProviders:
     mangaUpdates:
       priority: 10
       enabled: true
       mediaType: "MANGA" # filter used in matching. Can be NOVEL or MANGA. MANGA type includes everything except novels
-      # roles mapping can be applied the same way to any other provider
       authorRoles: [ "WRITER" ] # roles that will be mapped to author role
       artistRoles: [ "PENCILLER","INKER","COLORIST","LETTERER","COVER" ] # roles that will be mapped to artist role
     mal:
@@ -88,6 +96,8 @@ metadataProviders:
       priority: 40
       enabled: false
       mediaType: "MANGA" # filter used in matching. Can be NOVEL or MANGA. MANGA type includes everything except novels
+      tagsScoreThreshold: 60 # tags with this score or higher will be included
+      tagsSizeLimit: 15 # amount of tags that will be included
     yenPress:
       priority: 50
       enabled: false
@@ -105,73 +115,11 @@ metadataProviders:
     mangaDex:
       priority: 90
       enabled: false
+      
 server:
-  port: 8085 #or env:KOMF_SERVER_PORT
-logLevel: INFO #or env:KOMF_LOG_LEVEL
-```
+  port: 8085 # or env:KOMF_SERVER_PORT
 
-## Komga config
-Requires credentials to Komga user with metadata view and edit access
-```yml
-komga:
-  baseUri: http://localhost:8080 #or env:KOMF_KOMGA_BASE_URI
-  komgaUser: admin@example.org #or env:KOMF_KOMGA_USER
-  komgaPassword: admin #or env:KOMF_KOMGA_PASSWORD
-  eventListener:
-    enabled: false # if disabled will not connect to komga and won't pick up newly added entries
-    libraries: [ ]  # listen to all events if empty
-  notifications:
-    libraries: [ ]  # Will send notifications if discord webhook config is present. If empty will send notifications for all libraries
-  metadataUpdate:
-    default:
-      # Update modes is the way komf will update metadata.
-      # If you're using anything other than API then your existing files might be modified with embedded metadata
-      updateModes: [ API ] # can use multiple options at once. available options are API, COMIC_INFO
-      aggregate: false # if enabled will search and aggregate metadata from all configured providers
-      bookCovers: false # update book thumbnails
-      seriesCovers: false # update series thumbnails
-      postProcessing:
-        seriesTitle: false # update series title
-        seriesTitleLanguage: "en" # series title update language
-        alternativeSeriesTitles: false # use other title types as alternative title option
-        alternativeSeriesTitleLanguages: # alternative title languages
-          - "en"
-          - "ja"
-          - "ja-ro"
-        orderBooks: false # will order books using parsed volume or chapter number
-        scoreTag: false # adds score tag of format "score: 8" only uses integer part of rating. Can be used in search using query: tag:"score: 8" in komga
-        readingDirectionValue: # override reading direction for all series. should be one of these: LEFT_TO_RIGHT, RIGHT_TO_LEFT, VERTICAL, WEBTOON
-        languageValue: # set default language for series. Must use BCP 47 format e.g. "en"
-```
-## Kavita config
-Requires API key that you can get from Kavita user settings page on 3rd Party Clients tab
-```yml
-kavita:
-  baseUri: "http://localhost:5000" #or env:KOMF_KAVITA_BASE_URI
-  apiKey: "16707507-d05d-4696-b126-c3976ae14ffb" #or env:KOMF_KAVITA_API_KEY
-  eventListener:
-    enabled: false # if disabled will not connect to kavita and won't pick up newly added entries
-    libraries: [ ]  # listen to all events if empty
-  notifications:
-    libraries: [ ]  # Will send notifications if discord webhook config is present.. If empty will send notifications for all libraries
-  metadataUpdate:
-    default:
-      # Update modes is the way komf will update metadata.
-      # If you're using anything other than API then your existing files might be modified with embedded metadata
-      # can use multiple options at once. available options are API, COMIC_INFO
-      # experimental OPF mode is available for epub books. This mode is using calibre system install to update metadata
-      updateModes: [ API ]
-      aggregate: false # if enabled will search and aggregate metadata from all configured providers
-      bookCovers: false #update book thumbnails
-      seriesCovers: false #update series thumbnails
-      postProcessing:
-        seriesTitle: false #update series title
-        seriesTitleLanguage: "en" # series title update language
-        alternativeSeriesTitles: false # use other title types as alternative title option
-        alternativeSeriesTitleLanguages: # alternative title language. Only first language is used. Use single value for consistency
-          - "ja-ro"
-        orderBooks: false # will order books using parsed volume or chapter number. works only with COMIC_INFO
-        languageValue: # set default language for series. Must use BCP 47 format e.g. "en"
+logLevel: INFO # or env:KOMF_LOG_LEVEL
 ```
 
 ## Metadata update config for a library
@@ -399,7 +347,7 @@ interface TemplateContext {
     series: {
         id: string,
         name: string,
-        bookCount?: number,
+        bookCount: number,
         metadata: {
             status: string,
             title: string,
@@ -436,4 +384,5 @@ interface TemplateContext {
     }[],
     mediaServer: string //can be `KOMGA` or `KAVITA`
 }
+
 ```
