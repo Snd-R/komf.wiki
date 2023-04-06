@@ -11,3 +11,4 @@ In addition, you can also install [userscript](https://github.com/Snd-R/komf-use
 - [Configuration](https://github.com/Snd-R/komf/wiki/Configuration)
 - [Command line options](https://github.com/Snd-R/komf/wiki/Command-line-options)
 - [HTTP nedpoints](https://github.com/Snd-R/komf/wiki/Http-endpoints)
+- [Komf UI with Userscript](https://github.com/Snd-R/komf/wiki/Komf-UI-using-Userscript)
