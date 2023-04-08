@@ -68,7 +68,8 @@ kavita:
         languageValue: # set default language for series. Must use BCP 47 format e.g. "en"
 
 discord:
-  webhooks: ['insert webhooks links seperated by (,)'] # list of discord webhook urls. Will call these webhooks after series or books were added
+  # List of discord webhook urls. Will call these webhooks after series or books were added. 
+  webhooks: # config example: webhooks: ["https://discord.com/api/webhooks/9..."] 
   descriptionTemplate: "discordWebhook.vm" # description template filename
   seriesCover: false # include series cover in message. Requires imgurClientId
   templatesDirectory: "./" # path to a directory with templates
@@ -315,7 +316,8 @@ discord:
   seriesCover: false # include series cover in message
   colorCode: "1F8B4C" # hex color code for message sidebar
 
-  webhooks: #list of discord webhook urls. Will call these webhooks after series or books were added. example config format:["https://discord.com/api/webhooks/9..."]
+  # List of discord webhook urls. Will call these webhooks after series or books were added. 
+  webhooks: # config example: webhooks: ["https://discord.com/api/webhooks/9..."] 
   templatesDirectory: "./" # path to a directory with templates
 ```
 Templates are written using Apache Velocity ([link to docs](https://velocity.apache.org/engine/2.3/user-guide.html))
